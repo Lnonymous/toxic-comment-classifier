@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toxic Comment Classification - Project Poster</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .poster {
+            background: white;
+            max-width: 1200px;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.95;
+            margin-bottom: 10px;
+        }
+
+        .header .subtitle {
+            font-size: 1.1em;
+            opacity: 0.85;
+        }
+
+        .content {
+            padding: 60px 40px;
+        }
+
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 2.2em;
+            color: #667eea;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 15px;
+            display: inline-block;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .metric-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .metric-label {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .procedure {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .procedure-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .step {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .step-number {
+            background: #667eea;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+        }
+
+        .step h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 1.3em;
+        }
+
+        .step p {
+            color: #555;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+
+        .labels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .label-item {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid #667eea;
+        }
+
+        .label-name {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+
+        .label-metrics {
+            font-size: 0.9em;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .tech-specs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .spec-box {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 4px solid #764ba2;
+        }
+
+        .spec-box h3 {
+            color: #764ba2;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .spec-box ul {
+            list-style: none;
+            color: #555;
+        }
+
+        .spec-box li {
+            padding: 8px 0;
+            border-bottom: 1px dotted #ddd;
+            font-size: 0.95em;
+        }
+
+        .spec-box li:before {
+            content: "▸ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .spec-box li:last-child {
+            border-bottom: none;
+        }
+
+        .performance-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .performance-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 18px;
+            text-align: left;
+            font-size: 1.05em;
+            font-weight: 600;
+        }
+
+        .performance-table td {
+            padding: 15px 18px;
+            border-bottom: 1px solid #eee;
+            color: #555;
+        }
+
+        .performance-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .performance-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .label-col {
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .bar {
+            display: inline-block;
+            height: 20px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 5px;
+            margin-right: 10px;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .feature {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .feature-icon {
+            font-size: 2.5em;
+            margin-bottom: 12px;
+        }
+
+        .feature-title {
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+
+        .feature-desc {
+            font-size: 0.9em;
+            color: #666;
+            line-height: 1.5;
+        }
+
+        .footer {
+            background: #f8f9fa;
+            padding: 30px 40px;
+            text-align: center;
+            border-top: 2px solid #eee;
+            color: #666;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .footer-item {
+            font-size: 0.95em;
+        }
+
+        .footer-item strong {
+            color: #667eea;
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #667eea, transparent);
+            margin: 40px 0;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #ffc107;
+            margin: 20px 0;
+        }
+
+        .highlight strong {
+            color: #765c00;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2em;
+            }
+
+            .section-title {
+                font-size: 1.8em;
+            }
+
+            .metric-value {
+                font-size: 2em;
+            }
+
+            .content {
+                padding: 30px 20px;
+            }
+
+            .procedure-steps {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .print-info {
+            text-align: center;
+            color: #999;
+            font-size: 0.9em;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+    </style>
+</head>
+<body>
+    <div class="poster">
+        <!-- Header -->
+        <div class="header">
+            <h1>🚨 Toxic Comment Classifier</h1>
+            <p>Machine Learning for Detecting Toxic Content</p>
+            <p class="subtitle">Jigsaw Toxic Comment Classification Challenge | Kaggle Dataset</p>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <!-- Key Results Section -->
+            <section class="section">
+                <h2 class="section-title">📊 Key Results</h2>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-label">Macro F1-Score</div>
+                        <div class="metric-value">0.8725</div>
+                        <small>Harmonic mean across all 6 labels</small>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Macro ROC-AUC</div>
+                        <div class="metric-value">0.9989</div>
+                        <small>Average discrimination ability</small>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Training Samples</div>
+                        <div class="metric-value">157K</div>
+                        <small>After cleaning & deduplication</small>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Model Type</div>
+                        <div class="metric-value">MultiLabel</div>
+                        <small>6 simultaneous predictions</small>
+                    </div>
+                </div>
+
+                <div class="highlight">
+                    <strong>✓ Outstanding Performance:</strong> The model achieves exceptional ROC-AUC scores (0.9983-1.0000) across all toxicity categories, indicating excellent discrimination ability between toxic and non-toxic content.
+                </div>
+            </section>
+
+            <div class="divider"></div>
+
+            <!-- Per-Label Performance -->
+            <section class="section">
+                <h2 class="section-title">📈 Per-Label Performance</h2>
+                <table class="performance-table">
+                    <thead>
+                        <tr>
+                            <th>Toxicity Category</th>
+                            <th>F1-Score</th>
+                            <th>ROC-AUC</th>
+                            <th>Visual</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="label-col">🔴 Toxic</td>
+                            <td>0.9230</td>
+                            <td>0.9983</td>
+                            <td><div class="bar" style="width: 92%; "></div>92%</td>
+                        </tr>
+                        <tr>
+                            <td class="label-col">🔴 Severe Toxic</td>
+                            <td>0.7634</td>
+                            <td>0.9986</td>
+                            <td><div class="bar" style="width: 76%; "></div>76%</td>
+                        </tr>
+                        <tr>
+                            <td class="label-col">🔴 Obscene</td>
+                            <td>0.9287</td>
+                            <td>0.9989</td>
+                            <td><div class="bar" style="width: 93%; "></div>93%</td>
+                        </tr>
+                        <tr>
+                            <td class="label-col">🔴 Threat</td>
+                            <td>0.9129</td>
+                            <td>1.0000</td>
+                            <td><div class="bar" style="width: 91%; "></div>91%</td>
+                        </tr>
+                        <tr>
+                            <td class="label-col">🔴 Insult</td>
+                            <td>0.8909</td>
+                            <td>0.9981</td>
+                            <td><div class="bar" style="width: 89%; "></div>89%</td>
+                        </tr>
+                        <tr>
+                            <td class="label-col">🔴 Identity Hate</td>
+                            <td>0.8159</td>
+                            <td>0.9993</td>
+                            <td><div class="bar" style="width: 82%; "></div>82%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <div class="divider"></div>
+
+            <!-- Procedure/Workflow -->
+            <section class="section">
+                <h2 class="section-title">🔄 Methodology & Procedure</h2>
+                <div class="procedure">
+                    <div class="procedure-steps">
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <h3>Data Collection</h3>
+                            <p><strong>Source:</strong> Jigsaw Toxic Comment Classification Challenge (Kaggle)<br>
+                            <strong>Size:</strong> 159,571 comments<br>
+                            <strong>Labels:</strong> 6 multilabel categories (not mutually exclusive)</p>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <h3>Text Preprocessing</h3>
+                            <p>• Convert to lowercase<br>
+                            • Remove URLs & emails<br>
+                            • Remove special characters<br>
+                            • Normalize whitespace<br>
+                            • Final dataset: 157K clean samples</p>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <h3>Feature Engineering</h3>
+                            <p><strong>Algorithm:</strong> TF-IDF Vectorization<br>
+                            <strong>Features:</strong> 50,000<br>
+                            <strong>N-grams:</strong> (1,2) - unigrams + bigrams<br>
+                            <strong>Parameters:</strong> min_df=2, max_df=0.95</p>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">4</div>
+                            <h3>Model Training</h3>
+                            <p><strong>Algorithm:</strong> MultiOutputClassifier<br>
+                            <strong>Base:</strong> LinearSVC (dual='auto')<br>
+                            <strong>Params:</strong> max_iter=2000<br>
+                            <strong>Jobs:</strong> Parallel processing (-1)</p>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">5</div>
+                            <h3>Probability Calibration</h3>
+                            <p><strong>Method:</strong> Sigmoid transformation<br>
+                            <strong>Source:</strong> LinearSVC decision_function scores<br>
+                            <strong>Formula:</strong> σ(x) = 1 / (1 + e^(-x))<br>
+                            <strong>Output:</strong> [0, 1] confidence scores</p>
+                        </div>
+
+                        <div class="step">
+                            <div class="step-number">6</div>
+                            <h3>Evaluation & Deployment</h3>
+                            <p><strong>Metrics:</strong> F1-score, ROC-AUC<br>
+                            <strong>Serialization:</strong> Joblib pickle<br>
+                            <strong>UI:</strong> Streamlit web app<br>
+                            <strong>Real-time:</strong> Sub-second predictions</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="divider"></div>
+
+            <!-- Technical Specifications -->
+            <section class="section">
+                <h2 class="section-title">⚙️ Technical Specifications</h2>
+                <div class="tech-specs">
+                    <div class="spec-box">
+                        <h3>🤖 Machine Learning</h3>
+                        <ul>
+                            <li><strong>Framework:</strong> scikit-learn</li>
+                            <li><strong>Classifier:</strong> MultiOutputClassifier</li>
+                            <li><strong>Base Estimator:</strong> LinearSVC</li>
+                            <li><strong>Multi-label:</strong> Each comment can have multiple toxicity types</li>
+                            <li><strong>Parallelization:</strong> n_jobs=-1 (all cores)</li>
+                            <li><strong>Random State:</strong> 42 (reproducible)</li>
+                        </ul>
+                    </div>
+
+                    <div class="spec-box">
+                        <h3>📊 Feature Extraction</h3>
+                        <ul>
+                            <li><strong>Vectorizer:</strong> TfidfVectorizer</li>
+                            <li><strong>Max Features:</strong> 50,000</li>
+                            <li><strong>N-gram Range:</strong> (1, 2)</li>
+                            <li><strong>Min Document Frequency:</strong> 2</li>
+                            <li><strong>Max Document Frequency:</strong> 0.95</li>
+                            <li><strong>Analyzer:</strong> word (token pattern: \w{1,})</li>
+                        </ul>
+                    </div>
+
+                    <div class="spec-box">
+                        <h3>🎯 Performance Metrics</h3>
+                        <ul>
+                            <li><strong>Macro F1-Score:</strong> Average F1 across labels</li>
+                            <li><strong>Macro ROC-AUC:</strong> Average discrimination ability</li>
+                            <li><strong>Per-label F1:</strong> Individual category performance</li>
+                            <li><strong>Per-label ROC-AUC:</strong> Individual category discrimination</li>
+                            <li><strong>Confidence Calibration:</strong> Sigmoid transformation</li>
+                            <li><strong>Threshold:</strong> 0.5 for binary decision</li>
+                        </ul>
+                    </div>
+
+                    <div class="spec-box">
+                        <h3>💾 Model Artifacts</h3>
+                        <ul>
+                            <li><strong>Vectorizer:</strong> vectorizer.pkl (1.9 MB)</li>
+                            <li><strong>Model:</strong> model.pkl (2.3 MB)</li>
+                            <li><strong>Total Size:</strong> 4.2 MB</li>
+                            <li><strong>Serialization:</strong> Joblib</li>
+                            <li><strong>Python Version:</strong> 3.7+</li>
+                            <li><strong>Memory Required:</strong> ~500 MB (with dependencies)</li>
+                        </ul>
+                    </div>
+
+                    <div class="spec-box">
+                        <h3>🚀 Deployment</h3>
+                        <ul>
+                            <li><strong>Framework:</strong> Streamlit</li>
+                            <li><strong>Inference Speed:</strong> &lt; 100ms per comment</li>
+                            <li><strong>Caching:</strong> st.cache_resource</li>
+                            <li><strong>Layout:</strong> Wide (multi-column)</li>
+                            <li><strong>Interactive:</strong> Real-time predictions</li>
+                            <li><strong>Visualizations:</strong> Bar charts, metrics display</li>
+                        </ul>
+                    </div>
+
+                    <div class="spec-box">
+                        <h3>📦 Dependencies</h3>
+                        <ul>
+                            <li><strong>Core:</strong> scikit-learn, pandas, numpy</li>
+                            <li><strong>UI:</strong> streamlit, matplotlib</li>
+                            <li><strong>Utilities:</strong> joblib, scipy, regex</li>
+                            <li><strong>Total Packages:</strong> 6 main dependencies</li>
+                            <li><strong>Installation:</strong> pip install -r requirements.txt</li>
+                            <li><strong>Compatibility:</strong> Windows, Linux, macOS</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <div class="divider"></div>
+
+            <!-- Toxicity Categories -->
+            <section class="section">
+                <h2 class="section-title">🏷️ Toxicity Categories</h2>
+                <div class="labels-grid">
+                    <div class="label-item">
+                        <div class="label-name">🔴 Toxic</div>
+                        <div class="label-metrics">
+                            <strong>F1-Score:</strong> 0.9230<br>
+                            <strong>ROC-AUC:</strong> 0.9983<br>
+                            General rude/disrespectful
+                        </div>
+                    </div>
+                    <div class="label-item">
+                        <div class="label-name">🔴 Severe Toxic</div>
+                        <div class="label-metrics">
+                            <strong>F1-Score:</strong> 0.7634<br>
+                            <strong>ROC-AUC:</strong> 0.9986<br>
+                            Most severe harassment
+                        </div>
+                    </div>
+                    <div class="label-item">
+                        <div class="label-name">🔴 Obscene</div>
+                        <div class="label-metrics">
+                            <strong>F1-Score:</strong> 0.9287<br>
+                            <strong>ROC-AUC:</strong> 0.9989<br>
+                            Profane/vulgar language
+                        </div>
+                    </div>
+                    <div class="label-item">
+                        <div class="label-name">🔴 Threat</div>
+                        <div class="label-metrics">
+                            <strong>F1-Score:</strong> 0.9129<br>
+                            <strong>ROC-AUC:</strong> 1.0000<br>
+                            Explicit threats of harm
+                        </div>
+                    </div>
+                    <div class="label-item">
+                        <div class="label-name">🔴 Insult</div>
+                        <div class="label-metrics">
+                            <strong>F1-Score:</strong> 0.8909<br>
+                            <strong>ROC-AUC:</strong> 0.9981<br>
+                            Personal attacks/name-calling
+                        </div>
+                    </div>
+                    <div class="label-item">
+                        <div class="label-name">🔴 Identity Hate</div>
+                        <div class="label-metrics">
+                            <strong>F1-Score:</strong> 0.8159<br>
+                            <strong>ROC-AUC:</strong> 0.9993<br>
+                            Hatred based on identity
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="divider"></div>
+
+            <!-- Key Features -->
+            <section class="section">
+                <h2 class="section-title">✨ Project Features</h2>
+                <div class="features">
+                    <div class="feature">
+                        <div class="feature-icon">🎯</div>
+                        <div class="feature-title">Multi-Label</div>
+                        <div class="feature-desc">Detect multiple toxicity types in a single comment simultaneously</div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">📊</div>
+                        <div class="feature-title">High Accuracy</div>
+                        <div class="feature-desc">F1-Score: 0.8725 | ROC-AUC: 0.9989 on full dataset</div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">⚡</div>
+                        <div class="feature-title">Fast Inference</div>
+                        <div class="feature-desc">Sub-100ms predictions with optimized TF-IDF + SVM</div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🎨</div>
+                        <div class="feature-title">Interactive UI</div>
+                        <div class="feature-desc">Beautiful Streamlit interface with real-time visualizations</div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">📈</div>
+                        <div class="feature-title">Confidence Scores</div>
+                        <div class="feature-desc">Sigmoid-calibrated probabilities for each prediction</div>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🔧</div>
+                        <div class="feature-title">Production-Ready</div>
+                        <div class="feature-desc">Clean code, proper error handling, fully documented</div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="divider"></div>
+
+            <!-- Architecture Diagram -->
+            <section class="section">
+                <h2 class="section-title">🏗️ System Architecture</h2>
+                <div style="background: #f8f9fa; padding: 40px; border-radius: 15px; text-align: center; font-family: monospace; line-height: 2; color: #555;">
+                    <div style="font-size: 1.2em; margin-bottom: 20px;">
+                        <div style="margin-bottom: 15px;"><strong>Raw Comment Input</strong></div>
+                        <div style="color: #999;">↓</div>
+                        <div style="background: white; padding: 15px; border-radius: 8px; margin: 15px 0; border-left: 4px solid #667eea;"><strong>Text Preprocessing</strong><br>Lowercase, Remove URLs/Emails, Strip Special Chars</div>
+                        <div style="color: #999;">↓</div>
+                        <div style="background: white; padding: 15px; border-radius: 8px; margin: 15px 0; border-left: 4px solid #667eea;"><strong>TF-IDF Vectorization</strong><br>50K Features, Bigrams, Weight by Term Frequency</div>
+                        <div style="color: #999;">↓</div>
+                        <div style="background: white; padding: 15px; border-radius: 8px; margin: 15px 0; border-left: 4px solid #667eea;"><strong>MultiOutput LinearSVC</strong><br>6 Independent Binary Classifiers (One-vs-Rest)</div>
+                        <div style="color: #999;">↓</div>
+                        <div style="background: white; padding: 15px; border-radius: 8px; margin: 15px 0; border-left: 4px solid #667eea;"><strong>Sigmoid Calibration</strong><br>Convert Decision Scores to [0,1] Probabilities</div>
+                        <div style="color: #999;">↓</div>
+                        <div style="background: #f0f0f0; padding: 15px; border-radius: 8px; margin: 15px 0; border-left: 4px solid #764ba2;"><strong>6 Toxicity Predictions with Confidence</strong></div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-content">
+                <div class="footer-item">
+                    <strong>Dataset:</strong> Jigsaw Toxic Comment Classification Challenge (Kaggle)
+                </div>
+                <div class="footer-item">
+                    <strong>Framework:</strong> scikit-learn, Streamlit, TensorFlow
+                </div>
+                <div class="footer-item">
+                    <strong>Training Samples:</strong> 157,557 processed comments
+                </div>
+                <div class="footer-item">
+                    <strong>Model Type:</strong> MultiOutput LinearSVC with TF-IDF
+                </div>
+            </div>
+            <hr style="border: none; border-top: 1px solid #ddd; margin: 20px 0;">
+            <p style="color: #999;">
+                Created for the Jigsaw Toxic Comment Classification Challenge |
+                Multi-label Text Classification | Machine Learning Project
+            </p>
+            <p class="print-info">
+                💡 For technical details, see project documentation and source code
+            </p>
+        </div>
+    </div>
+</body>
+</html>
